@@ -1,0 +1,113 @@
+package com.mining.entity;
+
+
+
+import java.util.Date;
+
+import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
+
+@Entity
+@Table(name = "safetyincident")
+public class SafetyIncident {
+
+    @Id
+    private int incidentId;
+
+    
+        private int mineId;
+        private Integer equipmentId;
+        private Integer workerId;
+
+        @Temporal(TemporalType.DATE)
+        private Date incidentDate;
+
+        private String type;
+        private int severity;
+        private double cost;
+
+        @Enumerated(EnumType.STRING)
+        private Status status;
+
+        public enum Status {
+            OPEN, CLOSED
+        }
+
+        public int getIncidentId() {
+            return incidentId;
+        }
+
+        public void setIncidentId(int incidentId) {
+            this.incidentId = incidentId;
+        }
+
+        public int getMineId() {
+            return mineId;
+        }
+
+        public void setMineId(int mineId) {
+            this.mineId = mineId;
+        }
+
+        public Integer getEquipmentId() {
+            return equipmentId;
+        }
+
+        public void setEquipmentId(Integer equipmentId) {
+            this.equipmentId = equipmentId;
+        }
+
+        public Integer getWorkerId() {
+            return workerId;
+        }
+
+        public void setWorkerId(Integer workerId) {
+            this.workerId = workerId;
+        }
+
+        public Date getIncidentDate() {
+            return incidentDate;
+        }
+
+        public void setIncidentDate(Date incidentDate) {
+            this.incidentDate = incidentDate;
+        }
+
+        public String getType() {
+            return type;
+        }
+
+        public void setType(String type) {
+            this.type = type;
+        }
+
+        public int getSeverity() {
+            return severity;
+        }
+
+        public void setSeverity(int severity) {
+            this.severity = severity;
+        }
+
+        public double getCost() {
+            return cost;
+        }
+
+        public void setCost(double cost) {
+            this.cost = cost;
+        }
+
+        public Status getStatus() {
+            return status;
+        }
+
+        public void setStatus(Status status) {
+            this.status = status;
+        }
+    }
+
